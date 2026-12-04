@@ -66,11 +66,13 @@ export function OverviewPage() {
           Welcome to the ICE Factory of NITJ where Engineers are produced.. 😭😭
         </h1>
         <a
-          href="https://www.youtube.com/shorts/EtWmqkzEoKE"
+          href="https://oneflixx.pages.dev/"
+          target="_blank"
+          rel="noopener noreferrer"
           className="pointer-events-auto mt-3 inline-block cursor-pointer text-[16px] font-semibold text-[var(--st-accent-text)] underline decoration-2 underline-offset-4"
           style={{ textShadow: '0 2px 8px rgba(0,0,0,0.85)' }}
         >
-          END Sem Discount and Special Offer...
+          Time to Relax
         </a>
         <button
           type="button"

@@ -34,7 +34,6 @@ import { UserCountButton } from './UserCountButton';
 import { LiveNowButton, LivePresencePing } from './LiveNow';
 import { PlantBackdrop } from './PlantBackdrop';
 import { CursorDotField } from './CursorDotField';
-import { EndSemCountdown } from './EndSemCountdown';
 import { SEMESTER_NOTES, semesterNote } from '@/data/semesterNotes';
 import { SiteFeedbackForm } from './SiteFeedbackForm';
 import { SearchModal } from './SearchModal';
@@ -496,7 +495,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
 
           <LiveNowButton />
-          <EndSemCountdown />
 
           <button
             type="button"
