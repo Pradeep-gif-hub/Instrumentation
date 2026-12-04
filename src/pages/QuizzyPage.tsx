@@ -242,7 +242,7 @@ export function QuizzyPage() {
             <p className="text-[14px] text-[var(--st-outline)]">
               {question.kindLabel} · Unit {question.unitNumber} · {question.topicTitle}
             </p>
-            <h2 ref={stemRef} tabIndex={-1} className="text-[22px]! leading-snug outline-none">
+            <h2 ref={stemRef} tabIndex={-1} className="quiz-paper outline-none">
               {question.prompt}
             </h2>
             <div className="space-y-2" role="group" aria-label="Answer choices">
@@ -264,7 +264,7 @@ export function QuizzyPage() {
                       setPicked(optionIndex);
                       if (optionIndex === question.correctIndex) setScore((value) => value + 1);
                     }}
-                    className={`flex w-full cursor-pointer items-start gap-2 rounded-xl border px-3.5 py-3 text-left text-[15px] transition disabled:cursor-default disabled:opacity-100 ${borderClass}`}
+                    className={`quiz-paper flex w-full cursor-pointer items-start gap-2 rounded-xl border px-3.5 py-3 text-left transition disabled:cursor-default disabled:opacity-100 ${borderClass}`}
                   >
                     <span className="mt-0.5 shrink-0 text-[var(--st-outline)]">
                       {String.fromCharCode(65 + optionIndex)}.
@@ -289,7 +289,7 @@ export function QuizzyPage() {
                   {correct ? <CheckCircle2 className="size-4" /> : <XCircle className="size-4" />}
                   {correct ? 'That matches the notes.' : 'Not that one. Here is the note.'}
                 </p>
-                <p className="text-[15px] leading-relaxed text-[var(--st-on)]">{question.fullAnswer}</p>
+                <p className="quiz-paper text-[var(--st-on)]">{question.fullAnswer}</p>
                 {!sameText(question.excerpt, question.fullAnswer) && (
                   <p className="whitespace-pre-wrap border-t border-[var(--st-line)] pt-2 text-[14px] leading-relaxed text-[var(--st-on-var)]">
                     {question.excerpt}
