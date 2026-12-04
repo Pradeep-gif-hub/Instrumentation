@@ -2,6 +2,8 @@ import {
   ArrowLeft,
   Bookmark,
   BookOpen,
+  Building2,
+  Factory,
   Briefcase,
   Calculator,
   ChevronDown,
@@ -14,11 +16,9 @@ import {
   Linkedin,
   ListChecks,
   Menu,
-  Moon,
   Notebook,
   Plus,
   Search,
-  Sun,
   X,
 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -364,11 +364,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <button
             type="button"
             onClick={toggleTheme}
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+            aria-label={theme === 'dark' ? 'Switch to NITJ mode' : 'Switch to Factory mode'}
             className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-[14px] font-normal text-[var(--st-on-var)] transition hover:bg-[var(--st-2)] hover:text-[var(--st-on)]"
           >
-            {theme === 'dark' ? <Sun className="size-4" /> : <Moon className="size-4" />}
-            <span>{theme === 'dark' ? 'Light theme' : 'Dark theme'}</span>
+            {theme === 'dark' ? <Building2 className="size-4" /> : <Factory className="size-4" />}
+            <span>{theme === 'dark' ? 'NITJ' : 'Factory'}</span>
           </button>
         </div>
       </div>
@@ -381,7 +381,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
       style={{ '--sidebar-width': `${sidebarWidth}px` } as React.CSSProperties}
     >
       <CursorDotField theme={theme} />
-      <PlantBackdrop />
+      {theme === 'light' ? (
+        <img
+          src="/nitj-campus.jpg"
+          alt=""
+          className="pointer-events-none fixed inset-0 z-0 h-full w-full object-cover"
+        />
+      ) : (
+        <PlantBackdrop />
+      )}
       {/* ONE Sidebar (Desktop lg+) */}
       <aside
         aria-label="Sidebar navigation"

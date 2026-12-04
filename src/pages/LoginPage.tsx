@@ -36,7 +36,14 @@ export function LoginPage() {
   const formRef = useRef<HTMLFormElement | null>(null);
 
   return (
-    <div className={`studio ${theme === 'light' ? 'light' : ''} grid min-h-screen place-items-center overflow-auto bg-[var(--st-0)] px-4 py-10`}>
+    <div
+      className={`studio ${theme === 'light' ? 'light' : ''} grid min-h-screen place-items-center overflow-auto px-4 py-10 ${theme === 'light' ? '' : 'bg-[var(--st-0)]'}`}
+      style={
+        theme === 'light'
+          ? { backgroundImage: 'url(/nitj-campus.jpg)', backgroundSize: 'cover', backgroundPosition: 'center' }
+          : undefined
+      }
+    >
       <main className="w-full max-w-[480px]">
         <section className="glass pointer-events-auto w-full px-6 py-8 sm:px-8">
           <img src="/brand.png" width={48} height={48} alt="" className="size-12 rounded-md object-cover" />

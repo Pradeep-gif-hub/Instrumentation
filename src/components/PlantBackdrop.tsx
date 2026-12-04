@@ -675,6 +675,7 @@ function PlantScene({
 export function PlantBackdrop() {
   const { theme } = useApp();
   const labelRoot = useRef<HTMLDivElement>(null);
+  if (theme === 'light') return null;
   return (
     <>
       <div className="pointer-events-none fixed inset-0 z-0">
@@ -686,7 +687,7 @@ export function PlantBackdrop() {
             gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
             onCreated={({ camera }) => camera.lookAt(0.2, 1.3, 0)}
           >
-            <PlantScene light={theme === 'light'} labelRoot={labelRoot} />
+            <PlantScene light={false} labelRoot={labelRoot} />
           </Canvas>
         </Suspense>
       </div>

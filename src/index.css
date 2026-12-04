@@ -96,8 +96,8 @@ body,
   --st-shadow: 0 12px 32px -8px rgba(16, 19, 26, 0.14), 0 2px 6px rgba(16, 19, 26, 0.06);
   --st-bg: linear-gradient(180deg, #DCE9F5 0%, #C4DBEE 55%, #E9F2FA 100%);
 
-  background-color: #DCE9F5;
-  background-image: var(--st-bg);
+  background-color: transparent;
+  background-image: none;
   background-attachment: fixed;
   color-scheme: light;
 }
@@ -227,6 +227,12 @@ html:has(.studio.light) {
 .studio .rail.rail-clear button {
   color: var(--st-on);
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 10px rgba(0, 0, 0, 0.75);
+}
+
+.studio.light .rail.rail-clear a,
+.studio.light .rail.rail-clear button {
+  color: #141414;
+  text-shadow: 0 1px 0 #fff, 0 0 8px rgba(255, 255, 255, 0.95);
 }
 
 .studio .topbar {
