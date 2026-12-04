@@ -1,5 +1,5 @@
 import { AlertCircle, Bookmark, CheckCircle2, HelpCircle, RotateCcw, XCircle } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { MathBlock } from '@/components/MathBlock';
 import { SubjectInterviewSimulator } from '@/components/SubjectInterviewSimulator';
@@ -25,6 +25,7 @@ export function InterviewPrepPage() {
   const [selectedOptions, setSelectedOptions] = useState<Record<string, number>>({});
   const [numericInputs, setNumericInputs] = useState<Record<string, string>>({});
   const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
+  const [deckIndex, setDeckIndex] = useState(0);
 
   // Company Prep State
   const initialSector =
@@ -60,6 +61,10 @@ export function InterviewPrepPage() {
       if (subjectFilter !== 'All' && q.subject !== subjectFilter) return false;
       return true;
     });
+  }, [diffFilter, kindFilter, subjectFilter, qTarget]);
+
+  useEffect(() => {
+    setDeckIndex(0);
   }, [diffFilter, kindFilter, subjectFilter, qTarget]);
 
   const attemptMap = useMemo(() => {
@@ -296,15 +301,35 @@ export function InterviewPrepPage() {
             )}
           </div>
 
-          {/* Questions List */}
-          <div className="space-y-3">
-            {filteredQuestions.map((q, idx) => {
+          {/* One question at a time, the rest stacked behind it */}
+          <div className="pb-2">
+            {filteredQuestions.length === 0 && (
+              <p className="glass px-5 py-6 text-[15px] text-[var(--st-on-var)]">No questions in this filter.</p>
+            )}
+            <div className="relative mb-8">
+            {[2, 1].map((depth) =>
+              deckIndex + depth < filteredQuestions.length ? (
+                <button
+                  key={depth}
+                  type="button"
+                  aria-label={`Show question ${deckIndex + depth + 1}`}
+                  onClick={() => setDeckIndex(deckIndex + depth)}
+                  className="glass absolute inset-0"
+                  style={{
+                    transform: `translate(${depth * 10}px, ${depth * 12}px)`,
+                    zIndex: 10 - depth,
+                  }}
+                />
+              ) : null,
+            )}
+            {filteredQuestions.slice(deckIndex, deckIndex + 1).map((q) => {
+              const idx = deckIndex;
               const attempt = attemptMap.get(q.id);
               const isRevealed = Boolean(revealedIds[q.id] || attempt);
               const saved = isBookmarked(`question:${q.id}`);
 
               return (
-                <article key={q.id} className="glass space-y-3 p-5">
+                <article key={q.id} className="glass relative z-20 space-y-3 p-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="text-[14px] font-semibold text-[var(--st-accent-text)]">Q{idx + 1}</span>
@@ -463,6 +488,32 @@ export function InterviewPrepPage() {
                 </article>
               );
             })}
+            </div>
+            {filteredQuestions.length > 0 && (
+              <div className="relative z-20 mt-4 flex items-center justify-between gap-3">
+                <button
+                  type="button"
+                  className="btn"
+                  disabled={deckIndex === 0}
+                  onClick={() => setDeckIndex((value) => Math.max(0, value - 1))}
+                >
+                  Previous card
+                </button>
+                <p className="text-[14px] text-[var(--st-on-var)]">
+                  {deckIndex + 1} of {filteredQuestions.length}
+                </p>
+                <button
+                  type="button"
+                  className="btn primary"
+                  disabled={deckIndex >= filteredQuestions.length - 1}
+                  onClick={() =>
+                    setDeckIndex((value) => Math.min(filteredQuestions.length - 1, value + 1))
+                  }
+                >
+                  Next card
+                </button>
+              </div>
+            )}
           </div>
         </>
       ) : (
