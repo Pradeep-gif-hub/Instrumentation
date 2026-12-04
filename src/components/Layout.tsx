@@ -382,11 +382,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
     >
       <CursorDotField theme={theme} />
       {theme === 'light' ? (
-        <img
-          src="/nitj-campus.jpg"
-          alt=""
-          className="pointer-events-none fixed inset-0 z-0 h-full w-full object-cover"
-        />
+        <div className="pointer-events-none fixed inset-0 z-0 bg-[#f3efe6]">
+          <img
+            src="/nitj-campus.jpg"
+            alt=""
+            className="h-full w-full object-cover object-[center_42%]"
+          />
+          <div className="absolute inset-0 bg-white/30" />
+        </div>
       ) : (
         <PlantBackdrop />
       )}

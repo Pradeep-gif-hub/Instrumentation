@@ -229,10 +229,48 @@ html:has(.studio.light) {
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 10px rgba(0, 0, 0, 0.75);
 }
 
+.studio.light aside.rail.rail-clear {
+  background: rgba(247, 245, 241, 0.94);
+  border-right: 1px solid rgba(20, 20, 20, 0.12);
+}
+
 .studio.light .rail.rail-clear a,
 .studio.light .rail.rail-clear button {
   color: #141414;
-  text-shadow: 0 1px 0 #fff, 0 0 8px rgba(255, 255, 255, 0.95);
+  text-shadow: none;
+}
+
+.studio.light .topbar,
+.studio.light footer {
+  background: rgba(247, 245, 241, 0.96);
+  border-color: rgba(20, 20, 20, 0.12);
+  color: #141414;
+}
+
+.studio.light footer,
+.studio.light footer span,
+.studio.light footer a {
+  color: #141414;
+  font-size: 14px;
+}
+
+.home-hero-title {
+  font-size: clamp(18px, 1.7vw, 30px);
+  line-height: 1.25;
+  white-space: nowrap;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+}
+
+.home-hero-line {
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+}
+
+.studio.light .home-hero-title,
+.studio.light .home-hero-line {
+  color: #141414;
+  text-shadow: none;
+  background: rgba(255, 252, 248, 0.94);
+  border-radius: 8px;
 }
 
 .studio .topbar {

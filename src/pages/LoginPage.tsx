@@ -40,7 +40,7 @@ export function LoginPage() {
       className={`studio ${theme === 'light' ? 'light' : ''} grid min-h-screen place-items-center overflow-auto px-4 py-10 ${theme === 'light' ? '' : 'bg-[var(--st-0)]'}`}
       style={
         theme === 'light'
-          ? { backgroundImage: 'url(/nitj-campus.jpg)', backgroundSize: 'cover', backgroundPosition: 'center' }
+          ? { backgroundImage: 'linear-gradient(rgba(255,255,255,0.3), rgba(255,255,255,0.3)), url(/nitj-campus.jpg)', backgroundSize: 'cover', backgroundPosition: 'center 42%' }
           : undefined
       }
     >

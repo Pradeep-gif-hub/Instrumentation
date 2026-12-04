@@ -53,24 +53,15 @@ export function OverviewPage() {
 
   return (
     <>
-      <div className="pointer-events-none flex w-full flex-col items-center text-center">
-        <h1
-          className="text-[var(--st-on)]"
-          style={{
-            fontSize: 'clamp(15px, 1.7vw, 30px)',
-            lineHeight: 1.2,
-            whiteSpace: 'nowrap',
-            textShadow: '0 2px 8px rgba(0,0,0,0.85)',
-          }}
-        >
+      <div className="home-hero pointer-events-none flex w-full flex-col items-center gap-3 text-center">
+        <h1 className="home-hero-title px-3 py-1 text-[var(--st-on)]">
           Welcome to the ICE Factory of NITJ where Engineers are produced.. 😭😭
         </h1>
         <a
           href="https://oneflixx.pages.dev/"
           target="_blank"
           rel="noopener noreferrer"
-          className="pointer-events-auto mt-3 inline-block cursor-pointer text-[16px] font-semibold text-[var(--st-accent-text)] underline decoration-2 underline-offset-4"
-          style={{ textShadow: '0 2px 8px rgba(0,0,0,0.85)' }}
+          className="home-hero-line pointer-events-auto inline-block cursor-pointer px-3 py-1 text-[16px] font-semibold text-[var(--st-accent-text)] underline decoration-2 underline-offset-4"
         >
           Time to Relax
         </a>
@@ -81,8 +72,7 @@ export function OverviewPage() {
             setError('');
             setOpen(true);
           }}
-          className="pointer-events-auto mt-3 cursor-pointer text-[16px] text-[var(--st-on)] underline decoration-2 underline-offset-4"
-          style={{ textShadow: '0 2px 8px rgba(0,0,0,0.85)' }}
+          className="home-hero-line pointer-events-auto cursor-pointer px-3 py-1 text-[16px] text-[var(--st-on)] underline decoration-2 underline-offset-4"
         >
           You wanna be one of those engineers?
         </button>
