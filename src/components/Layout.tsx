@@ -62,11 +62,11 @@ function readStoredSidebarWidth(): number {
 function BrandMark({ size = 32 }: { size?: number }) {
   return (
     <img
-      src="/favicon.svg"
+      src="/brand.png"
       width={size}
       height={size}
       alt=""
-      className="shrink-0"
+      className="size-8 shrink-0 rounded-md object-cover"
     />
   );
 }
@@ -109,7 +109,7 @@ function buildPlainBreadcrumb(pathname: string): { label: string; to?: string }[
     const note = semesterNote(pathname.split('/')[2]);
     return note ? [{ label: 'Notes' }, { label: note.label }] : [{ label: 'Notes' }];
   }
-  return [{ label: 'Instrument-AI' }];
+  return [{ label: 'Instruplexity' }];
 }
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -215,7 +215,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               className="flex min-w-0 items-center gap-2.5 font-[family-name:var(--font-display)] text-[20px] font-semibold tracking-[-0.03em] text-[var(--st-on)]"
             >
               <BrandMark size={32} />
-              <span className="truncate">Instrument-AI</span>
+              <span className="truncate">Instruplexity</span>
             </Link>
             {onNavigate && (
               <button
@@ -537,7 +537,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <footer className={`flex min-h-[48px] flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-[var(--st-line)] px-4 py-2.5 text-[13px] text-[var(--st-on-var)] sm:px-8 ${location.pathname === '/' ? 'pointer-events-auto' : ''}`}>
           <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1">
             <UserCountButton />
-            <span className="font-medium text-[var(--st-on)]">&copy; {new Date().getFullYear()} Instrument-AI</span>
+            <span className="font-medium text-[var(--st-on)]">&copy; {new Date().getFullYear()} Instruplexity</span>
             <span className="text-[var(--st-edge)]" aria-hidden="true">·</span>
             <span>Meet the Developers</span>
           </div>

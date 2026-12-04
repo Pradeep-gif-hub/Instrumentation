@@ -8,7 +8,7 @@ import {
 } from '../src/shared/suggestionValidation.ts';
 
 const DEFAULT_SUGGESTION_RECEIVER_EMAIL = 'pradeep240818@gmail.com';
-const DEFAULT_RESEND_FROM = 'Instrument-AI <onboarding@resend.dev>';
+const DEFAULT_RESEND_FROM = 'Instruplexity <onboarding@resend.dev>';
 const OTP_TTL_MS = 10 * 60 * 1000;
 const OTP_MAX_ATTEMPTS_PER_NONCE = 5;
 const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000;
@@ -229,19 +229,19 @@ function decodeSignedOtpToken(key: Buffer, token: string): OtpTokenClaims | null
 
 function buildOtpEmailBodies(data: CleanSuggestionData, otp: string) {
   const text = [
-    `Your Instrument-AI verification code is: ${otp}`,
+    `Your Instruplexity verification code is: ${otp}`,
     '',
     'This code expires in 10 minutes.',
     'Check your spam folder too.',
     '',
-    'If you did not request this suggestion on Instrument-AI, you can ignore this email.',
+    'If you did not request this suggestion on Instruplexity, you can ignore this email.',
   ].join('\n');
 
   const html = `
     <div style="font-family:Inter,system-ui,-apple-system,sans-serif;max-width:540px;margin:0 auto;color:#141414;line-height:1.5;">
       <h2 style="margin:0 0 10px;color:#121A24;">Verify your NITJ email</h2>
       <p style="margin:0 0 14px;font-size:14px;color:#374151;">
-        Use this 6-digit code to finish your suggestion on Instrument-AI. Check your spam folder too.
+        Use this 6-digit code to finish your suggestion on Instruplexity. Check your spam folder too.
       </p>
       <div style="margin:16px 0;padding:14px 18px;border-radius:10px;background:#F1F5F9;border:1px solid #CBD5E1;text-align:center;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:28px;font-weight:700;letter-spacing:8px;color:#121A24;">
         ${escapeHtml(otp)}
@@ -326,7 +326,7 @@ async function sendViaSmtpOrGmail(mail: MailPayload): Promise<MailSendOutcome | 
         auth: { user: smtpUser, pass: smtpPass },
       });
       await transporter.sendMail({
-        from: smtpFrom || `Instrument-AI <${smtpUser}>`,
+        from: smtpFrom || `Instruplexity <${smtpUser}>`,
         to: mail.to,
         replyTo: mail.replyTo,
         subject: mail.subject,
@@ -351,7 +351,7 @@ async function sendViaSmtpOrGmail(mail: MailPayload): Promise<MailSendOutcome | 
         auth: { user: gmailUser, pass: gmailPass },
       });
       await transporter.sendMail({
-        from: smtpFrom || `Instrument-AI <${gmailUser}>`,
+        from: smtpFrom || `Instruplexity <${gmailUser}>`,
         to: mail.to,
         replyTo: mail.replyTo,
         subject: mail.subject,
@@ -501,7 +501,7 @@ export function createSuggestionHandler(deps: SuggestionHandlerDeps = {}) {
       const { text, html } = buildOtpEmailBodies(validation.data, otp);
       const result = await sendMail({
         to: validation.data.email,
-        subject: `Your Instrument-AI verification code: ${otp}`,
+        subject: `Your Instruplexity verification code: ${otp}`,
         text,
         html,
         purpose: 'otp',

@@ -1,6 +1,6 @@
-# Instrument-AI
+# Instruplexity
 
-Instrument-AI is a study site for Instrumentation and Control Engineering at Dr. B. R. Ambedkar NIT Jalandhar. It walks through instruments, 3D views, simulations, interview practice, and the notes used in class. The live plant in the background is the ICE factory students see on the home page.
+Instruplexity is a study site for Instrumentation and Control Engineering at Dr. B. R. Ambedkar NIT Jalandhar. It walks through instruments, 3D views, simulations, interview practice, and the notes used in class. The live plant in the background is the ICE factory students see on the home page.
 
 The site is public at [instrumentation.awasthi.tech](https://instrumentation.awasthi.tech).
 

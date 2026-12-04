@@ -39,8 +39,8 @@ export function LoginPage() {
     <div className={`studio ${theme === 'light' ? 'light' : ''} grid min-h-screen place-items-center overflow-auto bg-[var(--st-0)] px-4 py-10`}>
       <main className="w-full max-w-[480px]">
         <section className="glass pointer-events-auto w-full px-6 py-8 sm:px-8">
-          <img src="/favicon.svg" width={48} height={48} alt="" />
-          <h1 className="mt-5 text-[32px] leading-tight">Welcome to Instrumentation AI</h1>
+          <img src="/brand.png" width={48} height={48} alt="" className="size-12 rounded-md object-cover" />
+          <h1 className="mt-5 text-[32px] leading-tight">Welcome to Instruplexity</h1>
           <p className="mt-2 text-[16px] leading-relaxed text-[var(--st-on-var)]">
             Before you start, let’s sign in. This is so we can follow up when you share feedback later.
           </p>
