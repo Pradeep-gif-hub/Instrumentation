@@ -8,7 +8,6 @@ import {
   Calculator,
   ChevronDown,
   ChevronRight,
-  Compass,
   Github,
   Globe,
   Home,
@@ -74,7 +73,7 @@ function BrandMark({ size = 32 }: { size?: number }) {
 const MAIN_LINKS = [
   { id: 'home', label: 'Home', path: '/', icon: Home },
   { id: 'learn', label: 'Learn', path: '/learn', icon: BookOpen },
-  { id: 'browse', label: 'Browse', path: '/browse', icon: Compass },
+  { id: 'companies', label: 'Companies', path: '/companies', icon: Building2 },
   { id: 'interview', label: 'Interview Prep', path: '/interview', icon: Briefcase },
   { id: 'toolbox', label: 'Toolbox', path: '/toolbox', icon: Calculator },
 ];
@@ -91,6 +90,7 @@ const MORE_LINKS = [
 function buildPlainBreadcrumb(pathname: string): { label: string; to?: string }[] {
   if (pathname === '/') return [{ label: 'Home' }];
   if (pathname.startsWith('/learn')) return [{ label: 'Learn' }];
+  if (pathname.startsWith('/companies')) return [{ label: 'Companies' }];
   if (pathname.startsWith('/browse') || pathname.startsWith('/instrumentation')) {
     return [{ label: 'Browse' }];
   }

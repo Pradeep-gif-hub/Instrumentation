@@ -16,6 +16,9 @@ const LearnPage = lazy(() =>
 const BrowsePage = lazy(() =>
   import('@/pages/BrowsePage').then((m) => ({ default: m.BrowsePage })),
 );
+const CompaniesPage = lazy(() =>
+  import('@/pages/CompaniesPage').then((m) => ({ default: m.CompaniesPage })),
+);
 const InstrumentPage = lazy(() =>
   import('@/pages/InstrumentPage').then((m) => ({ default: m.InstrumentPage })),
 );
@@ -113,6 +116,7 @@ function SignedInApp() {
             <Route path="/" element={<OverviewPage />} />
               <Route path="/learn" element={<LearnPage />} />
               <Route path="/browse" element={<BrowsePage />} />
+              <Route path="/companies" element={<CompaniesPage />} />
               <Route path="/instrument/:instrumentId" element={<InstrumentPage />} />
 
               {/* Legacy URL redirects & browse aliases */}
