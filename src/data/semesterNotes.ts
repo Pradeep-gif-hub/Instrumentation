@@ -4,7 +4,7 @@ export const SEMESTER_NOTES = [
   { key: 'sem3', label: 'Semester 3' },
   { key: 'sem4', label: 'Semester 4' },
   { key: 'sem5', label: 'Semester 5' },
-  { key: 'additional', label: 'Additional semesters' },
+  { key: 'additional', label: 'Computer Fundamentals' },
 ] as const;
 
 export type SemesterNoteKey = (typeof SEMESTER_NOTES)[number]['key'];

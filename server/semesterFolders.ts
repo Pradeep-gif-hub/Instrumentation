@@ -10,8 +10,14 @@ const FOLDERS: Record<(typeof KEYS)[number], string> = {
 
 export type SemesterFolderKey = (typeof KEYS)[number] | 'additional';
 
+const ADDITIONAL_FOLDER = '1Naa3_jn72Rx6lHf4TSRzSGU4C2IarI2U';
+
 export function semesterFolderId(key: string | undefined): string | null {
-  if (key === 'additional') return readId('sem1');
+  if (key === 'additional') {
+    const fromEnv = process.env.NOTES_FOLDER_ADDITIONAL?.trim() ?? '';
+    const id = /^[a-zA-Z0-9_-]{10,80}$/.test(fromEnv) ? fromEnv : ADDITIONAL_FOLDER;
+    return /^[a-zA-Z0-9_-]{10,80}$/.test(id) ? id : null;
+  }
   if (!key || !KEYS.includes(key as (typeof KEYS)[number])) return null;
   return readId(key as (typeof KEYS)[number]);
 }

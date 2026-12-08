@@ -167,7 +167,7 @@ export function NotesReaderPage() {
                   : 'text-[var(--st-on-var)] hover:bg-[var(--st-2)] hover:text-[var(--st-on)]'
               }`}
             >
-              {note.key === 'additional' ? 'Extra' : note.label.replace('Semester ', 'Sem ')}
+              {note.label.replace('Semester ', 'Sem ')}
             </Link>
           ))}
         </nav>
