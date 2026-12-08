@@ -1,4 +1,4 @@
-import { Linkedin, UserRound } from 'lucide-react';
+import { Linkedin } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import {
   Bar,
@@ -82,9 +82,22 @@ function linkedinSlug(url: string): string {
   }
 }
 
-function linkedinPhotoUrl(url: string): string {
+function portraitFile(url: string): string {
   const slug = linkedinSlug(url);
-  return slug ? `https://unavatar.io/linkedin/${encodeURIComponent(slug)}` : '';
+  return slug ? `/seniors/${slug}.jpg` : '';
+}
+
+function initialsFor(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean).slice(0, 2);
+  return parts.map((part) => part[0]?.toUpperCase() ?? '').join('') || '?';
+}
+
+const PORTRAIT_COLORS = ['#24577A', '#1F5C57', '#8C6A2F', '#6B3A4B', '#3D4F7C', '#5C4A2F'];
+
+function colorFor(name: string): string {
+  let hash = 0;
+  for (const char of name) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+  return PORTRAIT_COLORS[hash % PORTRAIT_COLORS.length];
 }
 
 function CompanyMark({ id, name, size = 28 }: { id: string; name: string; size?: number }) {
@@ -113,12 +126,16 @@ function CompanyMark({ id, name, size = 28 }: { id: string; name: string; size?:
 }
 
 function SeniorPhoto({ senior }: { senior: PlacedSenior }) {
-  const src = linkedinPhotoUrl(senior.linkedin);
+  const src = portraitFile(senior.linkedin);
   const [failed, setFailed] = useState(!src);
   if (!src || failed) {
     return (
-      <span className="mx-auto flex size-28 items-center justify-center rounded-full bg-[var(--st-3)] text-[var(--st-on-var)] ring-1 ring-[var(--st-line)]">
-        <UserRound className="size-10" aria-hidden="true" />
+      <span
+        className="mx-auto flex size-28 items-center justify-center rounded-full text-[22px] font-semibold text-white ring-1 ring-[var(--st-line)]"
+        style={{ background: colorFor(senior.name) }}
+        aria-hidden="true"
+      >
+        {initialsFor(senior.name)}
       </span>
     );
   }
@@ -127,7 +144,6 @@ function SeniorPhoto({ senior }: { senior: PlacedSenior }) {
       src={src}
       alt=""
       loading="lazy"
-      referrerPolicy="no-referrer"
       className="mx-auto size-28 rounded-full object-cover ring-1 ring-[var(--st-line)]"
       onError={() => setFailed(true)}
     />
