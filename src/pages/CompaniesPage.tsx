@@ -105,7 +105,7 @@ function CompanyMark({ id, name, size = 28 }: { id: string; name: string; size?:
 function SeniorPhoto({ senior }: { senior: PlacedSenior }) {
   const slug = linkedinSlug(senior.linkedin);
   const [failed, setFailed] = useState(!slug);
-  if (failed) {
+  if (!slug || failed) {
     return (
       <span className="mx-auto flex size-28 items-center justify-center rounded-full bg-[var(--st-3)] text-[var(--st-on-var)] ring-1 ring-[var(--st-line)]">
         <UserRound className="size-10" aria-hidden="true" />
@@ -114,7 +114,7 @@ function SeniorPhoto({ senior }: { senior: PlacedSenior }) {
   }
   return (
     <img
-      src={`https://unavatar.io/linkedin/${slug}?fallback=false`}
+      src={`/seniors/${slug}.jpg`}
       alt=""
       className="mx-auto size-28 rounded-full object-cover ring-1 ring-[var(--st-line)]"
       onError={() => setFailed(true)}
