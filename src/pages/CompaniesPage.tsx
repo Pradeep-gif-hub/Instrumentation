@@ -74,7 +74,17 @@ function logoUrl(id: string): string {
 
 function linkedinSlug(url: string): string {
   const match = url.match(/linkedin\.com\/in\/([^/?#]+)/i);
-  return match?.[1] ?? '';
+  if (!match?.[1]) return '';
+  try {
+    return decodeURIComponent(match[1]).replace(/\/+$/, '');
+  } catch {
+    return match[1].replace(/\/+$/, '');
+  }
+}
+
+function linkedinPhotoUrl(url: string): string {
+  const slug = linkedinSlug(url);
+  return slug ? `https://unavatar.io/linkedin/${encodeURIComponent(slug)}` : '';
 }
 
 function CompanyMark({ id, name, size = 28 }: { id: string; name: string; size?: number }) {
@@ -103,9 +113,9 @@ function CompanyMark({ id, name, size = 28 }: { id: string; name: string; size?:
 }
 
 function SeniorPhoto({ senior }: { senior: PlacedSenior }) {
-  const slug = linkedinSlug(senior.linkedin);
-  const [failed, setFailed] = useState(!slug);
-  if (!slug || failed) {
+  const src = linkedinPhotoUrl(senior.linkedin);
+  const [failed, setFailed] = useState(!src);
+  if (!src || failed) {
     return (
       <span className="mx-auto flex size-28 items-center justify-center rounded-full bg-[var(--st-3)] text-[var(--st-on-var)] ring-1 ring-[var(--st-line)]">
         <UserRound className="size-10" aria-hidden="true" />
@@ -114,8 +124,10 @@ function SeniorPhoto({ senior }: { senior: PlacedSenior }) {
   }
   return (
     <img
-      src={`/seniors/${slug}.jpg`}
+      src={src}
       alt=""
+      loading="lazy"
+      referrerPolicy="no-referrer"
       className="mx-auto size-28 rounded-full object-cover ring-1 ring-[var(--st-line)]"
       onError={() => setFailed(true)}
     />
